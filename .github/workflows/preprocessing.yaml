@@ -7,7 +7,11 @@ on:
     paths:
       - 'Telco_Customer_Churn_raw/**'
       - 'automate_Alexandro_Kalindra_Enggarrinoputra.py'
-  workflow_dispatch:   
+      - '.github/workflows/preprocessing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   preprocessing:
