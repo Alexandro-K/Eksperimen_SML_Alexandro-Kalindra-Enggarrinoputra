@@ -1,0 +1,39 @@
+name: Automated Data Preprocessing
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Telco_Customer_Churn_raw/**'
+      - 'automate_Alexandro_Kalindra_Enggarrinoputra.py'
+  workflow_dispatch:   
+
+jobs:
+  preprocessing:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python 3.12.7
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12.7'
+
+      - name: Install dependencies
+        run: |
+          pip install pandas scikit-learn
+
+      - name: Run preprocessing automation
+        run: |
+          python automate_Alexandro_Kalindra_Enggarrinoputra.py
+
+      - name: Commit and push updated preprocessed data
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add Telco_Customer_Churn_preprocessing/
+          git diff --staged --quiet || git commit -m "Automated preprocessing update [skip ci]"
+          git push
